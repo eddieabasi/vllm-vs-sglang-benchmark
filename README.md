@@ -32,11 +32,11 @@ $/1M output tok = $2.19/hr ÷ (output tok/s × 3600) × 1e6, assuming the GPU st
 
 All latencies in ms. Raw: `results/pod/raw/*.json`; table: `results/summary.csv`.
 
-![Throughput vs concurrency](charts/throughput_vs_concurrency.png)
+![Throughput vs concurrency](charts/throughput_vs_concurrency.svg)
 
-![Time to first token (p50) vs concurrency](charts/ttft_vs_concurrency.png)
+![Time to first token (p50) vs concurrency](charts/ttft_vs_concurrency.svg)
 
-![Time per output token (p50) vs concurrency](charts/tpot_vs_concurrency.png)
+![Time per output token (p50) vs concurrency](charts/tpot_vs_concurrency.svg)
 
 ## Findings
 1. **Throughput is a tie within noise.** SGLang is 1–3% ahead at every concurrency (3507 vs 3413 tok/s at c=64), and cost per 1M output tokens is identical within a cent ($0.17 vs $0.18 at c=64). vLLM's own run-to-run spread across two pods was up to 3% (`results/vllm_repeatability_attempt1_vs_attempt2.csv`), so this gap isn't meaningful.
@@ -72,7 +72,7 @@ All latencies in ms. Raw: `results/pod/raw/*.json`; table: `results/summary.csv`
 export RUNPOD_API_KEY=...            # read/write key
 python3 scripts/orchestrate.py --dry-run   # auth + GPU candidates + max runtime only
 python3 scripts/orchestrate.py             # deploy, run, fetch to results/pod/, terminate, verify
-python3 scripts/analyze.py                 # results/summary.csv + charts/*.png
+python3 scripts/analyze.py                 # results/summary.csv + charts/*.{png,svg}
 ```
 Knobs: `configs/benchmark.json`. If a run's status polling stalls: `python3 scripts/fetch_results.py <POD_ID>`.
 

@@ -25,4 +25,8 @@ for col, title, fn in [("output_tok_s", "Output throughput (tok/s)", "throughput
     plt.figure(figsize=(6, 4))
     for eng, g in df.groupby("engine"): plt.plot(g.concurrency, g[col], marker="o", label=eng)
     plt.xscale("log", base=2); plt.xlabel("concurrency"); plt.ylabel(title); plt.title(title + " vs concurrency")
-    plt.grid(alpha=.3); plt.legend(); plt.tight_layout(); plt.savefig(ROOT / "charts" / fn, dpi=120); plt.close()
+    plt.grid(alpha=.3); plt.legend(); plt.tight_layout()
+    out = ROOT / "charts" / fn
+    plt.savefig(out, dpi=120)
+    plt.savefig(out.with_suffix(".svg"))
+    plt.close()
