@@ -1,0 +1,18 @@
+{
+ "all_pods": [
+  {
+   "id": "bqfaklv5wxa5le",
+   "name": "ai-coding-infra-demo",
+   "desiredStatus": "RUNNING",
+   "costPerHr": 0.59
+  }
+ ],
+ "pods_from_this_run": [
+  {
+   "id": "bqfaklv5wxa5le",
+   "name": "ai-coding-infra-demo",
+   "desiredStatus": "RUNNING",
+   "costPerHr": 0.59
+  }
+ ]
+}

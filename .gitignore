@@ -1,0 +1,30 @@
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*.p12
+*.secret
+
+# Python / caches / local model downloads
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+hf-cache/
+.huggingface/
+models/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Private drafts (LinkedIn article is reviewed separately)
+linkedin/

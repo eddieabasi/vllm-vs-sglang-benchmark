@@ -1,0 +1,61 @@
+{
+  "spend_cap_usd": 5.0,
+  "safety_margin_usd": 0.75,
+  "fixed_overhead_minutes": 3,
+  "gpu_preference": [
+    {
+      "gpuTypeId": "NVIDIA H100 80GB HBM3",
+      "cloudType": "COMMUNITY"
+    },
+    {
+      "gpuTypeId": "NVIDIA A100-SXM4-80GB",
+      "cloudType": "COMMUNITY"
+    },
+    {
+      "gpuTypeId": "NVIDIA A100 80GB PCIe",
+      "cloudType": "COMMUNITY"
+    },
+    {
+      "gpuTypeId": "NVIDIA L40S",
+      "cloudType": "COMMUNITY"
+    },
+    {
+      "gpuTypeId": "NVIDIA A100-SXM4-80GB",
+      "cloudType": "SECURE"
+    },
+    {
+      "gpuTypeId": "NVIDIA A100 80GB PCIe",
+      "cloudType": "SECURE"
+    },
+    {
+      "gpuTypeId": "NVIDIA L40S",
+      "cloudType": "SECURE"
+    }
+  ],
+  "min_runtime_hours_for_gpu": 1.5,
+  "image": "lmsysorg/sglang:v1.0.0-cu130",
+  "container_disk_gb": 100,
+  "model_preferred": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_fallback_ungated": "Qwen/Qwen2.5-7B-Instruct",
+  "dtype": "bfloat16",
+  "max_model_len": 4096,
+  "input_len": 512,
+  "output_len": 256,
+  "seed": 42,
+  "concurrencies": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "prompts_per_concurrency": {
+    "1": 32,
+    "4": 64,
+    "16": 160,
+    "64": 320
+  },
+  "vllm_version": "latest-stable",
+  "sglang_version": "1.0.0 (official image lmsysorg/sglang:v1.0.0-cu130)",
+  "prefix_caching": "engine defaults (vLLM V1: on; SGLang RadixAttention: on). Random prompts => negligible hit rate; recorded in versions.json",
+  "note_cap": "Hard spend cap is $5.00 for a fresh run (safety_margin_usd still reserved inside that cap). Attempt 1 of the published 2026-12-01 run spent $0.513, so that run used a temporary remaining cap of $4.45; reset here to 5.00 for reruns."
+}
